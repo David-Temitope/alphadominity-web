@@ -119,7 +119,7 @@ export function Hero() {
                 animate={{ y: [-7, 7, -7] }}
                 transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <AnimatedApexPrism className="w-72 h-72 sm:w-96 sm:h-96 lg:w-[440px] lg:h-[440px] xl:w-[480px] xl:h-[480px]" />
+                <AnimatedApexPrism className="w-72 h-72 sm:w-96 sm:h-96 lg:w-[440px] lg:h-[440px] xl:w-[500px] xl:h-[500px]" />
               </motion.div>
             </motion.div>
           </div>
