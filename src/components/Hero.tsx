@@ -1,23 +1,38 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { BRAND, VENTURES } from '../data/brand';
-import { PrismCanvas } from './PrismCanvas';
+import { ApexPrismLogo } from './ApexPrismLogo';
 import { LUXURY_EASE, Magnetic, VentureMarquee } from './MotionPrimitives';
 
-interface HeroProps {
-  isIvory: boolean;
-}
+export function Hero() {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [14, -14]), { stiffness: 150, damping: 20 });
+  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-16, 16]), { stiffness: 150, damping: 20 });
 
-export function Hero({ isIvory }: HeroProps) {
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    px.set((e.clientX - rect.left) / rect.width - 0.5);
+    py.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handlePointerLeave = () => {
+    px.set(0);
+    py.set(0);
+  };
+
   return (
     <section id="top" className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden pt-20 sm:pt-24">
-      {/* Subtle architectural background grid */}
-      <div className="pointer-events-none absolute inset-0 tech-grid opacity-25 [mask-image:radial-gradient(ellipse_80%_70%_at_30%_45%,black_10%,transparent_80%)]" />
+      {/* Subtle architectural grid */}
+      <div className="pointer-events-none absolute inset-0 tech-grid opacity-25 [mask-image:radial-gradient(ellipse_75%_65%_at_35%_45%,black_10%,transparent_80%)]" />
 
-      {/* Main Split Stage — Zero Text Overlap */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 my-auto py-10 sm:py-14 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Crisp, High-Contrast Editorial Headline & CTAs */}
+      {/* Main Split Hero — Clean Open Space, Zero Card Clutter */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 my-auto py-10 sm:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          {/* Left Column: Crisp, High-Contrast Headline & CTAs */}
           <div className="lg:col-span-7 text-left flex flex-col items-start">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -88,25 +103,46 @@ export function Hero({ isIvory }: HeroProps) {
             </motion.div>
           </div>
 
-          {/* Right Column: Dedicated Framed Interactive 3D Apex Prism Stage */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.25, ease: LUXURY_EASE }}
-            className="lg:col-span-5"
+          {/* Right Column: Clean Floating Vector Apex Prism — No Card, No HUD Text */}
+          <div
+            ref={stageRef}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
+            className="lg:col-span-5 relative flex items-center justify-center py-6 sm:py-10"
+            style={{ perspective: 1000 }}
           >
-            <div className="relative w-full h-[300px] sm:h-[380px] lg:h-[440px] rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-hidden">
-              <PrismCanvas isIvory={isIvory} />
-              <div className="pointer-events-none absolute top-4 left-5 right-5 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.24em] text-[var(--text-muted)]">
-                <span>THE APEX PRISM</span>
-                <span>05 APPS</span>
-              </div>
-              <div className="pointer-events-none absolute bottom-4 left-5 right-5 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--text-muted)]">
-                <span>9.0765° N · ABUJA</span>
-                <span className="text-[var(--gold-main)]">INTERACTIVE 3D</span>
-              </div>
-            </div>
-          </motion.div>
+            {/* Ambient Violet & Gold Aura */}
+            <motion.div
+              aria-hidden="true"
+              animate={{ scale: [1, 1.08, 1], opacity: [0.38, 0.55, 0.38] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full blur-[90px]"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(124,58,237,0.55) 0%, rgba(226,188,87,0.22) 55%, transparent 75%)',
+              }}
+            />
+
+            {/* Crisp Floating SVG Apex Prism with Smooth Pointer Tilt */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, delay: 0.2, ease: LUXURY_EASE }}
+              style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+              className="relative"
+            >
+              <motion.div
+                animate={{ y: [-7, 7, -7] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <ApexPrismLogo
+                  className="w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 drop-shadow-[0_24px_60px_rgba(124,58,237,0.32)]"
+                  variant="color"
+                  uid="hero-mark"
+                />
+              </motion.div>
+            </motion.div>
+          </div>
         </div>
       </div>
 

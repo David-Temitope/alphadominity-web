@@ -25,7 +25,7 @@ export function App() {
       <CursorAura />
       <Navbar isIvory={isIvory} onToggleTheme={() => setIsIvory((prev) => !prev)} />
       <main className="flex-1">
-        <Hero isIvory={isIvory} />
+        <Hero />
         <PortfolioSection onInquireVenture={handleInquireVenture} />
         <LeadershipAndContact inquirySubject={inquirySubject} />
       </main>
