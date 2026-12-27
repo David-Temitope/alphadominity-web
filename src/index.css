@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #06060a;
+  --bg-surface: #0d0d14;
+  --bg-elevated: #13131d;
+  --text-primary: #f7f7fa;
+  --text-secondary: #a1a1b5;
+  --text-muted: #6c6c82;
+  --gold-light: #fae7a5;
+  --gold-main: #e2bc57;
+  --gold-deep: #b08a2a;
+  --violet-light: #b89cff;
+  --violet-main: #7c3aed;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-gold: rgba(226, 188, 87, 0.24);
+  --card-bg: rgba(255, 255, 255, 0.028);
+  --card-hover: rgba(124, 58, 237, 0.06);
+}
+
+html.ivory {
+  --bg-canvas: #f5f5f7;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ececf1;
+  --text-primary: #0b0b12;
+  --text-secondary: #4a4a5e;
+  --text-muted: #76768a;
+  --gold-light: #c99d2b;
+  --gold-main: #a87e16;
+  --gold-deep: #7a580a;
+  --violet-light: #7c3aed;
+  --violet-main: #6d28d9;
+  --border-subtle: rgba(11, 11, 18, 0.09);
+  --border-strong: rgba(11, 11, 18, 0.18);
+  --border-gold: rgba(168, 126, 22, 0.3);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-hover: rgba(124, 58, 237, 0.04);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.prism-gradient-text {
+  background: linear-gradient(110deg, #ffffff 0%, #c8b6ff 48%, #f3d479 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.ivory .prism-gradient-text {
+  background: linear-gradient(110deg, #0b0b12 0%, #6d28d9 55%, #b0861c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tech-grid {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* 3D Flippable Executive Tech Card */
+.card-scene {
+  perspective: 1400px;
+}
+
+.card-flipper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.75 / 1;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
